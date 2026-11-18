@@ -6,10 +6,10 @@
             <p class="mt-2 text-[13px] text-[#7b867f]">Here's what's happening in your space today.</p>
         </div>
         <div class="flex items-center gap-2">
-            <RouterLink to="/notes" class="flex items-center gap-2 rounded-xl border border-[#dce1dc] bg-white/75 px-4 py-2.5 text-xs font-bold text-[#4b5850] hover:bg-white">
+            <RouterLink :to="{ name: 'notes', query: { new: null } }" class="flex items-center gap-2 rounded-xl border border-[#dce1dc] bg-white/75 px-4 py-2.5 text-xs font-bold text-[#4b5850] hover:bg-white">
                 <Plus :size="14" /> Quick note
             </RouterLink>
-            <RouterLink to="/tasks" class="flex items-center gap-2 rounded-xl bg-[#17221c] px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#29382f]">
+            <RouterLink :to="{ name: 'tasks', query: { new: null } }" class="flex items-center gap-2 rounded-xl bg-[#17221c] px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#29382f]">
                 Plan my day <ArrowRight :size="14" />
             </RouterLink>
         </div>
@@ -42,7 +42,7 @@
 
             <div class="space-y-2">
                 <div
-                    v-for="(task, index) in openTasks"
+                    v-for="(task, index) in focusTasks"
                     :key="task.id"
                     class="flex items-center gap-4 rounded-xl border border-transparent px-3 py-3 hover:border-[#e1e5e0] hover:bg-white">
                     <span class="grid size-7 place-items-center rounded-lg bg-[#eef1ed] text-[10px] font-bold text-[#7a867d]">
@@ -111,7 +111,7 @@
 </template>
 
 <script setup>
-    import { computed, ref } from 'vue'
+    import { computed, onMounted, ref } from 'vue'
     import { ArrowRight, Check, CheckSquare2, Clock3, Code2, FileText, LockKeyhole, Plus, TrendingUp } from 'lucide-vue-next'
     import { useAuthStore } from '@/stores/auth'
 
@@ -121,10 +121,23 @@
 
     const date = new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())
 
-    // Empty until the Notes and Tasks APIs exist
-    const openTasks = ref([])
+    const tasks = ref([])
+    const openTasks = computed(() => tasks.value.filter((task) => !task.completed))
+    const focusTasks = computed(() => openTasks.value.slice(0, 4))
+    const completedCount = computed(() => tasks.value.length - openTasks.value.length)
+
     const notesCount = ref(0)
-    const completedCount = ref(0)
+
+    onMounted(async () => {
+        const [notesResponse, tasksResponse] = await Promise.all([fetch('/api/notes'), fetch('/api/tasks')])
+
+        if (notesResponse.ok) {
+            notesCount.value = (await notesResponse.json()).length
+        }
+        if (tasksResponse.ok) {
+            tasks.value = await tasksResponse.json()
+        }
+    })
 
     const stats = computed(() => [
         { label: 'Open tasks', value: openTasks.value.length, detail: 'Ready for focus', icon: CheckSquare2, tint: 'bg-[#e3eee6] text-[#4f7059]' },

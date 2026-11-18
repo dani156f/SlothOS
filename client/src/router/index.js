@@ -14,6 +14,8 @@ const router = createRouter({
             meta: { requiresAuth: true },
             children: [
                 { path: '', name: 'dashboard', component: DashboardView },
+                { path: 'notes', name: 'notes', component: () => import('@/views/NotesView.vue') },
+                { path: 'tasks', name: 'tasks', component: () => import('@/views/TasksView.vue') },
             ],
         },
         { path: '/:pathMatch(.*)*', redirect: '/' },
