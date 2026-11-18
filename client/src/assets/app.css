@@ -1,7 +1,90 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
     --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+    --color-canvas: #f5f6f2;
+    --color-surface: #ffffff;
+    --color-surface-2: #f8f9f6;
+    --color-subtle: #f1f3f0;
+    --color-line: #e0e4df;
+    --color-line-strong: #cbd2cc;
+
+    --color-ink: #17221c;
+    --color-ink-hover: #29382f;
+    --color-on-ink: #ffffff;
+    --color-ink-soft: #3d4941;
+    --color-muted: #7b867f;
+    --color-faint: #9aa29c;
+
+    --color-accent: #315a3f;
+    --color-focus: #76917d;
+    --color-check: #577762;
+
+    /* Dark cards that stay dark in both themes */
+    --color-panel: #17221c;
+
+    --color-mint: #e2eee5;
+    --color-mint-line: #d0e1d4;
+    --color-mint-ink: #52705b;
+    --color-lilac: #ece8f1;
+    --color-lilac-line: #dfd8e8;
+    --color-lilac-ink: #766483;
+    --color-sand: #eee9dd;
+    --color-sand-line: #e7dcc9;
+    --color-sand-ink: #7d6b43;
+    --color-sky: #e3ebee;
+    --color-sky-line: #d1e0e5;
+    --color-sky-ink: #55727a;
+
+    --color-danger-soft: #f7e8e4;
+    --color-danger: #9d4d40;
+    --color-danger-solid: #9a4a3e;
+    --color-danger-solid-hover: #843e33;
+}
+
+.dark {
+    color-scheme: dark;
+
+    --color-canvas: #0e1310;
+    --color-surface: #161d19;
+    --color-surface-2: #1a221d;
+    --color-subtle: #212a24;
+    --color-line: #29332c;
+    --color-line-strong: #3a463e;
+
+    --color-ink: #e6ece7;
+    --color-ink-hover: #c9d4cc;
+    --color-on-ink: #111813;
+    --color-ink-soft: #c2ccc5;
+    --color-muted: #8b968e;
+    --color-faint: #616c65;
+
+    --color-accent: #9cc8a8;
+    --color-focus: #7fa58a;
+    --color-check: #5f8a6c;
+
+    --color-panel: #18231d;
+
+    --color-mint: #1d3024;
+    --color-mint-line: #27402f;
+    --color-mint-ink: #9fcaaa;
+    --color-lilac: #282232;
+    --color-lilac-line: #362e43;
+    --color-lilac-ink: #c5b4d4;
+    --color-sand: #2b271d;
+    --color-sand-line: #3b3526;
+    --color-sand-ink: #d5bf8e;
+    --color-sky: #1c2a2e;
+    --color-sky-line: #27393f;
+    --color-sky-ink: #9fc3cc;
+
+    --color-danger-soft: #3a221e;
+    --color-danger: #eba293;
+    --color-danger-solid: #b2513f;
+    --color-danger-solid-hover: #c25d4a;
 }
 
 @layer base {
@@ -10,11 +93,11 @@
     }
 
     html {
-        background: #f5f6f2;
+        background: var(--color-canvas);
     }
 
     body {
-        @apply min-h-screen bg-[#f5f6f2] text-[#18201c] antialiased;
+        @apply min-h-screen bg-canvas text-ink antialiased;
     }
 
     button,
@@ -28,7 +111,7 @@
     }
 
     ::selection {
-        background: #ccdfd1;
-        color: #17221c;
+        background: var(--color-mint);
+        color: var(--color-ink);
     }
 }

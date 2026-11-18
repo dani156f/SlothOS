@@ -5,21 +5,21 @@
         description="A lightweight place for ideas, code snippets, research, and everything you want to remember." />
 
     <div class="mb-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div class="flex w-full max-w-sm items-center gap-2 rounded-xl border border-[#dde2dc] bg-white/70 px-3.5 py-2.5 text-[#8a948d]">
+        <div class="flex w-full max-w-sm items-center gap-2 rounded-xl border border-line bg-surface/70 px-3.5 py-2.5 text-muted">
             <Search :size="15" />
             <input
                 v-model="query"
                 placeholder="Search your notes"
-                class="w-full bg-transparent text-xs text-[#26312a] outline-none placeholder:text-[#9da59f]" />
+                class="w-full bg-transparent text-xs text-ink-soft outline-none placeholder:text-faint" />
         </div>
         <button
-            class="flex items-center justify-center gap-2 rounded-xl bg-[#17221c] px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#29382f]"
+            class="flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-xs font-bold text-on-ink shadow-sm hover:bg-ink-hover"
             @click="openModal()">
             <Plus :size="14" /> New note
         </button>
     </div>
 
-    <p v-if="message" class="mb-5 rounded-xl bg-[#f7e8e4] px-4 py-3 text-xs text-[#9d4d40]">{{ message }}</p>
+    <p v-if="message" class="mb-5 rounded-xl bg-danger-soft px-4 py-3 text-xs text-danger">{{ message }}</p>
 
     <div v-if="visible.length" class="columns-1 gap-4 sm:columns-2 xl:columns-3">
         <article
@@ -29,48 +29,48 @@
             :class="tones[note.tone] ?? tones.mint"
             @click="openModal(note)">
             <div class="mb-7 flex items-start justify-between gap-4">
-                <span class="grid size-8 place-items-center rounded-xl bg-white/55 text-[#53645a]">
+                <span class="grid size-8 place-items-center rounded-xl bg-surface/55 text-mint-ink">
                     <FileText :size="14" />
                 </span>
                 <div class="flex gap-1 opacity-0 transition group-hover:opacity-100 focus-within:opacity-100">
                     <button
                         :aria-label="`Edit ${note.title}`"
-                        class="grid size-8 place-items-center rounded-lg text-[#718078] hover:bg-white/60 hover:text-[#26332b]"
+                        class="grid size-8 place-items-center rounded-lg text-muted hover:bg-surface/60 hover:text-ink-soft"
                         @click.stop="openModal(note)">
                         <Pencil :size="14" />
                     </button>
                     <button
                         :aria-label="`Delete ${note.title}`"
-                        class="grid size-8 place-items-center rounded-lg text-[#718078] hover:bg-white/60 hover:text-[#9e5146]"
+                        class="grid size-8 place-items-center rounded-lg text-muted hover:bg-surface/60 hover:text-danger"
                         @click.stop="deleting = note">
                         <Trash2 :size="14" />
                     </button>
                 </div>
             </div>
             <h2 class="text-[15px] font-bold tracking-[-0.02em]">{{ note.title }}</h2>
-            <p class="mt-2 whitespace-pre-wrap text-[12px] leading-5 text-[#5f6c64]">{{ note.body }}</p>
-            <p class="mt-5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#8a958e]">Updated {{ formatDate(note.updatedAt) }}</p>
+            <p class="mt-2 whitespace-pre-wrap text-[12px] leading-5 text-ink-soft">{{ note.body }}</p>
+            <p class="mt-5 text-[9px] font-bold uppercase tracking-[0.14em] text-muted">Updated {{ formatDate(note.updatedAt) }}</p>
         </article>
     </div>
 
-    <div v-else-if="loaded" class="grid min-h-72 place-items-center rounded-3xl border border-dashed border-[#ced5ce] bg-white/35 p-8 text-center">
+    <div v-else-if="loaded" class="grid min-h-72 place-items-center rounded-3xl border border-dashed border-line-strong bg-surface/35 p-8 text-center">
         <div>
-            <span class="mx-auto mb-4 grid size-11 place-items-center rounded-2xl bg-[#e1eee4] text-[#47634f]">
+            <span class="mx-auto mb-4 grid size-11 place-items-center rounded-2xl bg-mint text-mint-ink">
                 <FileText :size="18" />
             </span>
             <h2 class="text-sm font-bold">A clear page</h2>
-            <p class="mt-2 text-xs text-[#849087]">{{ query ? 'No notes match that search.' : 'Capture the first thought worth keeping.' }}</p>
+            <p class="mt-2 text-xs text-muted">{{ query ? 'No notes match that search.' : 'Capture the first thought worth keeping.' }}</p>
         </div>
     </div>
 
     <div v-if="open" class="fixed inset-0 z-50 grid place-items-center bg-[#121a15]/45 p-4 backdrop-blur-sm" @keydown.esc="open = false">
-        <form class="w-full max-w-lg rounded-3xl bg-[#f8f9f6] p-6 shadow-2xl sm:p-7" @submit.prevent="save">
+        <form class="w-full max-w-lg rounded-3xl bg-surface-2 p-6 shadow-2xl sm:p-7" @submit.prevent="save">
             <div class="mb-6 flex items-center justify-between">
                 <div>
-                    <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#77907f]">{{ editing ? 'Edit' : 'Quick capture' }}</p>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-muted">{{ editing ? 'Edit' : 'Quick capture' }}</p>
                     <h2 class="mt-1 text-xl font-semibold tracking-[-0.03em]">{{ editing ? 'Edit note' : 'Create a note' }}</h2>
                 </div>
-                <button type="button" aria-label="Close" class="grid size-9 place-items-center rounded-xl bg-[#ecefeb] text-[#68736b]" @click="open = false">
+                <button type="button" aria-label="Close" class="grid size-9 place-items-center rounded-xl bg-subtle text-muted" @click="open = false">
                     <X :size="15" />
                 </button>
             </div>
@@ -80,24 +80,24 @@
                 v-model="draft.title"
                 maxlength="120"
                 placeholder="Note title"
-                class="mb-3 w-full rounded-xl border border-[#dce1dc] bg-white px-4 py-3 text-sm font-semibold outline-none focus:border-[#76917d]" />
+                class="mb-3 w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm font-semibold outline-none focus:border-focus" />
             <textarea
                 v-model="draft.body"
                 rows="7"
                 maxlength="4000"
                 placeholder="Write anything..."
-                class="w-full resize-none rounded-xl border border-[#dce1dc] bg-white px-4 py-3 text-sm leading-6 outline-none focus:border-[#76917d]"></textarea>
+                class="w-full resize-none rounded-xl border border-line bg-surface px-4 py-3 text-sm leading-6 outline-none focus:border-focus"></textarea>
 
-            <p v-if="formMessage" class="mt-3 rounded-xl bg-[#f7e8e4] px-4 py-3 text-xs text-[#9d4d40]">{{ formMessage }}</p>
+            <p v-if="formMessage" class="mt-3 rounded-xl bg-danger-soft px-4 py-3 text-xs text-danger">{{ formMessage }}</p>
 
             <div class="mt-4 flex items-center justify-between gap-4">
-                <select v-model="draft.tone" class="rounded-xl border border-[#dce1dc] bg-white px-3 py-2.5 text-xs font-semibold outline-none">
+                <select v-model="draft.tone" class="rounded-xl border border-line bg-surface px-3 py-2.5 text-xs font-semibold outline-none">
                     <option value="mint">Mint</option>
                     <option value="lilac">Lilac</option>
                     <option value="sand">Sand</option>
                     <option value="sky">Sky</option>
                 </select>
-                <button :disabled="pending" class="rounded-xl bg-[#17221c] px-5 py-2.5 text-xs font-bold text-white disabled:opacity-60">
+                <button :disabled="pending" class="rounded-xl bg-ink px-5 py-2.5 text-xs font-bold text-on-ink disabled:opacity-60">
                     {{ pending ? 'Saving...' : 'Save note' }}
                 </button>
             </div>
@@ -124,10 +124,10 @@
     const router = useRouter()
 
     const tones = {
-        mint: 'bg-[#e1eee4] border-[#d0e1d4]',
-        lilac: 'bg-[#ece8f1] border-[#dfd8e8]',
-        sand: 'bg-[#f1eadc] border-[#e7dcc9]',
-        sky: 'bg-[#e3edf0] border-[#d1e0e5]',
+        mint: 'bg-mint border-mint-line',
+        lilac: 'bg-lilac border-lilac-line',
+        sand: 'bg-sand border-sand-line',
+        sky: 'bg-sky border-sky-line',
     }
 
     const notes = ref([])

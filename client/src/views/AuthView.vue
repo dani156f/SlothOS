@@ -1,12 +1,12 @@
 <template>
-    <div class="grid min-h-screen bg-[#f3f5f0] lg:grid-cols-[1.05fr_.95fr]">
+    <div class="grid min-h-screen bg-canvas lg:grid-cols-[1.05fr_.95fr]">
 
-        <section class="relative hidden overflow-hidden bg-[#17221c] p-12 text-white lg:flex lg:flex-col">
+        <section class="relative hidden overflow-hidden bg-panel p-12 text-white lg:flex lg:flex-col">
             <div class="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_center,rgba(255,255,255,.35)_1px,transparent_1px)] [background-size:24px_24px]"></div>
             <div class="absolute -right-24 top-24 size-96 rounded-full bg-[#6a9c79]/20 blur-3xl"></div>
 
             <div class="relative flex items-center gap-3">
-                <span class="grid size-10 place-items-center rounded-xl bg-white text-[#17221c]">
+                <span class="grid size-10 place-items-center rounded-xl bg-white text-panel">
                     <Command :size="18" :stroke-width="2.4" />
                 </span>
                 <span class="font-bold">Sloth OS</span>
@@ -31,19 +31,19 @@
             <div class="w-full max-w-[430px]">
 
                 <div class="mb-10 flex items-center gap-3 lg:hidden">
-                    <span class="grid size-9 place-items-center rounded-xl bg-[#17221c] text-white">
+                    <span class="grid size-9 place-items-center rounded-xl bg-ink text-on-ink">
                         <Command :size="16" />
                     </span>
                     <span class="font-bold">Sloth OS</span>
                 </div>
 
-                <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#789080]">
+                <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-muted">
                     {{ isSignup ? 'Create your space' : 'Welcome back' }}
                 </p>
-                <h2 class="text-[34px] font-semibold tracking-[-0.045em] text-[#17221c]">
+                <h2 class="text-[34px] font-semibold tracking-[-0.045em] text-ink">
                     {{ isSignup ? 'Create an accout to start your workplace.' : 'Continue where you left off.' }}
                 </h2>
-                <p class="mt-3 text-sm leading-6 text-[#7c867f]">
+                <p class="mt-3 text-sm leading-6 text-muted">
                     {{ isSignup
                         ? 'You need an invite key to create an account.'
                         : 'Sign in to access your private workspace.' }}
@@ -82,7 +82,7 @@
                                 :placeholder="isSignup ? 'At least 12 characters' : 'Your password'" />
                             <button
                                 type="button"
-                                class="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-2 text-[#8e9790] hover:bg-[#f1f3f0]"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-2 text-muted hover:bg-subtle"
                                 :aria-label="showPassword ? 'Hide password' : 'Show password'"
                                 @click="showPassword = !showPassword">
                                 <EyeOff v-if="showPassword" :size="15" />
@@ -92,20 +92,20 @@
                         <span v-if="fieldErrors.password" :class="errorClass">{{ fieldErrors.password }}</span>
                     </label>
 
-                    <p v-if="message" class="rounded-xl bg-[#f7e8e4] px-4 py-3 text-xs font-medium text-[#9d4d40]">{{ message }}</p>
+                    <p v-if="message" class="rounded-xl bg-danger-soft px-4 py-3 text-xs font-medium text-danger">{{ message }}</p>
 
                     <button
                         type="submit"
                         :disabled="pending"
-                        class="group flex w-full items-center justify-center gap-2 rounded-xl bg-[#17221c] px-5 py-3.5 text-sm font-bold text-white shadow-[0_10px_30px_rgba(23,34,28,.16)] transition hover:bg-[#26362d] disabled:opacity-60">
+                        class="group flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3.5 text-sm font-bold text-on-ink shadow-[0_10px_30px_rgba(23,34,28,.16)] transition hover:bg-ink-hover disabled:opacity-60">
                         {{ pending ? 'One moment...' : isSignup ? 'Create account' : 'Sign in' }}
                         <ArrowRight v-if="!pending" :size="15" class="transition group-hover:translate-x-0.5" />
                     </button>
                 </form>
 
-                <p class="mt-7 text-center text-xs text-[#7f8982]">
+                <p class="mt-7 text-center text-xs text-muted">
                     {{ isSignup ? 'Already have an account?' : 'Got an invite key?' }}
-                    <RouterLink :to="{ name: isSignup ? 'login' : 'register' }" class="font-bold text-[#315a3f] hover:underline">
+                    <RouterLink :to="{ name: isSignup ? 'login' : 'register' }" class="font-bold text-accent hover:underline">
                         {{ isSignup ? 'Sign in' : 'Create your account' }}
                     </RouterLink>
                 </p>
@@ -124,9 +124,9 @@
 
     const features = ['Private by default', 'Built to extend', 'One clear view']
 
-    const labelClass = 'mb-2 block text-[11px] font-bold text-[#4c5850]'
-    const inputClass = 'w-full rounded-xl border border-[#dce1dc] bg-white px-4 py-3.5 text-sm outline-none transition placeholder:text-[#b0b7b1] focus:border-[#708d78] focus:ring-4 focus:ring-[#dce9df]'
-    const errorClass = 'mt-1 block text-xs text-[#b75f50]'
+    const labelClass = 'mb-2 block text-[11px] font-bold text-ink-soft'
+    const inputClass = 'w-full rounded-xl border border-line bg-surface px-4 py-3.5 text-sm outline-none transition placeholder:text-faint focus:border-focus focus:ring-4 focus:ring-mint'
+    const errorClass = 'mt-1 block text-xs text-danger'
 
     const isSignup = computed(() => route.name === 'register')
 

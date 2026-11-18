@@ -5,23 +5,23 @@
         description="Keep the next important thing visible, then enjoy checking it off." />
 
     <div class="grid gap-6 xl:grid-cols-[1fr_300px]">
-        <section class="rounded-3xl border border-[#e0e4df] bg-white/70 p-4 shadow-[0_8px_40px_rgba(23,34,28,.035)] sm:p-6">
-            <form class="mb-6 flex flex-col gap-2 rounded-2xl border border-[#dfe4df] bg-[#f6f7f4] p-2 sm:flex-row" @submit.prevent="create">
+        <section class="rounded-3xl border border-line bg-surface/70 p-4 shadow-[0_8px_40px_rgba(23,34,28,.035)] sm:p-6">
+            <form class="mb-6 flex flex-col gap-2 rounded-2xl border border-line bg-surface-2 p-2 sm:flex-row" @submit.prevent="create">
                 <div class="flex flex-1 items-center gap-3 px-2">
-                    <Plus :size="15" class="text-[#748077]" />
+                    <Plus :size="15" class="text-muted" />
                     <input
                         ref="titleInput"
                         v-model="draft.title"
                         maxlength="180"
                         placeholder="What needs to get done?"
-                        class="w-full bg-transparent py-2.5 text-sm outline-none placeholder:text-[#9ca49e]" />
+                        class="w-full bg-transparent py-2.5 text-sm outline-none placeholder:text-faint" />
                 </div>
-                <select v-model="draft.priority" class="rounded-xl border border-[#e0e4df] bg-white px-3 py-2.5 text-xs font-semibold outline-none">
+                <select v-model="draft.priority" class="rounded-xl border border-line bg-surface px-3 py-2.5 text-xs font-semibold outline-none">
                     <option value="low">Low priority</option>
                     <option value="medium">Medium</option>
                     <option value="high">High priority</option>
                 </select>
-                <button :disabled="pending" class="rounded-xl bg-[#17221c] px-5 py-2.5 text-xs font-bold text-white disabled:opacity-60">
+                <button :disabled="pending" class="rounded-xl bg-ink px-5 py-2.5 text-xs font-bold text-on-ink disabled:opacity-60">
                     Add task
                 </button>
             </form>
@@ -31,30 +31,30 @@
                     v-for="item in filters"
                     :key="item"
                     class="rounded-lg px-3 py-1.5 text-[10px] font-bold capitalize"
-                    :class="filter === item ? 'bg-[#dfe9e2] text-[#365640]' : 'text-[#8a948d] hover:bg-[#f0f2ef]'"
+                    :class="filter === item ? 'bg-mint text-accent' : 'text-muted hover:bg-subtle'"
                     @click="filter = item">
                     {{ item }}
                 </button>
-                <span class="ml-auto text-[10px] font-semibold text-[#9aa29c]">{{ visible.length }} items</span>
+                <span class="ml-auto text-[10px] font-semibold text-faint">{{ visible.length }} items</span>
             </div>
 
-            <p v-if="message" class="mb-4 rounded-xl bg-[#f7e8e4] px-4 py-3 text-xs text-[#9d4d40]">{{ message }}</p>
+            <p v-if="message" class="mb-4 rounded-xl bg-danger-soft px-4 py-3 text-xs text-danger">{{ message }}</p>
 
             <div class="space-y-2">
                 <div
                     v-for="task in visible"
                     :key="task.id"
-                    class="group flex items-center gap-3 rounded-xl border border-transparent px-3 py-3 transition hover:border-[#e1e5e0] hover:bg-white">
+                    class="group flex items-center gap-3 rounded-xl border border-transparent px-3 py-3 transition hover:border-line hover:bg-surface">
                     <button
                         :disabled="pending"
                         :aria-label="task.completed ? `Mark ${task.title} incomplete` : `Complete ${task.title}`"
                         class="grid size-6 shrink-0 place-items-center rounded-lg border"
-                        :class="task.completed ? 'border-[#577762] bg-[#577762] text-white' : 'border-[#cbd2cc] text-transparent hover:border-[#6c8b75]'"
+                        :class="task.completed ? 'border-check bg-check text-white' : 'border-line-strong text-transparent hover:border-focus'"
                         @click="toggle(task)">
                         <Check v-if="task.completed" :size="13" :stroke-width="3" />
                         <Circle v-else :size="10" />
                     </button>
-                    <p class="min-w-0 flex-1 text-[13px] font-semibold" :class="task.completed ? 'text-[#9aa29c] line-through' : 'text-[#354039]'">
+                    <p class="min-w-0 flex-1 text-[13px] font-semibold" :class="task.completed ? 'text-faint line-through' : 'text-ink-soft'">
                         {{ task.title }}
                     </p>
                     <span class="rounded-full px-2.5 py-1 text-[8px] font-bold uppercase tracking-wider" :class="priorityStyle[task.priority]">
@@ -62,7 +62,7 @@
                     </span>
                     <button
                         :aria-label="`Delete ${task.title}`"
-                        class="grid size-8 place-items-center rounded-lg text-[#9aa29c] opacity-0 hover:bg-[#f5e6e2] hover:text-[#a2574b] group-hover:opacity-100 focus:opacity-100"
+                        class="grid size-8 place-items-center rounded-lg text-faint opacity-0 hover:bg-danger-soft hover:text-danger group-hover:opacity-100 focus:opacity-100"
                         @click="deleting = task">
                         <Trash2 :size="13" />
                     </button>
@@ -70,18 +70,18 @@
 
                 <div v-if="loaded && !visible.length" class="grid min-h-48 place-items-center text-center">
                     <div>
-                        <span class="mx-auto mb-3 grid size-10 place-items-center rounded-2xl bg-[#e3ede6] text-[#55705d]">
+                        <span class="mx-auto mb-3 grid size-10 place-items-center rounded-2xl bg-mint text-mint-ink">
                             <Check :size="16" />
                         </span>
                         <p class="text-xs font-bold">Nothing here</p>
-                        <p class="mt-1 text-[11px] text-[#919a93]">Your list is wonderfully clear.</p>
+                        <p class="mt-1 text-[11px] text-muted">Your list is wonderfully clear.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <aside class="space-y-4">
-            <div class="rounded-3xl bg-[#17221c] p-6 text-white">
+            <div class="rounded-3xl bg-panel p-6 text-white">
                 <p class="text-[9px] font-bold uppercase tracking-[0.18em] text-[#93aa9b]">Progress</p>
                 <p class="mt-3 text-4xl font-semibold tracking-[-0.05em]">{{ Math.round(progress) }}%</p>
                 <div class="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10">
@@ -114,9 +114,9 @@
     const filters = ['all', 'open', 'done']
 
     const priorityStyle = {
-        low: 'bg-[#e5eee7] text-[#54705c]',
-        medium: 'bg-[#eee9dd] text-[#7d6b43]',
-        high: 'bg-[#f2e3df] text-[#9a574b]',
+        low: 'bg-mint text-mint-ink',
+        medium: 'bg-sand text-sand-ink',
+        high: 'bg-danger-soft text-danger',
     }
 
     const tasks = ref([])
