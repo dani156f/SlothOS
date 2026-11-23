@@ -30,10 +30,15 @@
 
             <div class="mt-6 border-t border-line pt-6">
                 <p class="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-faint">System</p>
-                <button class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-muted transition hover:bg-surface/80 hover:text-ink">
-                    <Settings :size="16" />
+                <RouterLink
+                    to="/settings"
+                    class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition"
+                    :class="route.path === '/settings'
+                        ? 'bg-ink text-on-ink shadow-[0_8px_24px_rgba(20,34,26,0.12)]'
+                        : 'text-muted hover:bg-surface/80 hover:text-ink'">
+                    <Settings :size="16" :stroke-width="route.path === '/settings' ? 2.3 : 1.9" />
                     Settings
-                </button>
+                </RouterLink>
             </div>
 
             <div class="mt-auto rounded-2xl border border-line bg-surface/70 p-3.5">
@@ -108,21 +113,21 @@
 <script setup>
     import { computed } from 'vue'
     import { useRoute, useRouter } from 'vue-router'
-    import { Bell, CheckSquare2, Command, FileText, LayoutDashboard, LockKeyhole, LogOut, Moon, Search, Settings, Sparkles, Sun } from 'lucide-vue-next'
+    import { Bell, Command, LayoutDashboard, LogOut, Moon, Search, Settings, Sparkles, Sun } from 'lucide-vue-next'
     import { useAuthStore } from '@/stores/auth'
     import { useThemeStore } from '@/stores/theme'
+    import { tools, useToolsStore } from '@/stores/tools'
 
     const route = useRoute()
     const router = useRouter()
     const auth = useAuthStore()
     const theme = useThemeStore()
+    const toolsStore = useToolsStore()
 
-    const nav = [
+    const nav = computed(() => [
         { href: '/', label: 'Overview', icon: LayoutDashboard },
-        { href: '/notes', label: 'Notes', icon: FileText },
-        { href: '/tasks', label: 'Tasks', icon: CheckSquare2 },
-        { href: '/vault', label: 'Vault', icon: LockKeyhole },
-    ]
+        ...tools.filter((tool) => toolsStore.isEnabled(tool.id)),
+    ])
 
     const isActive = (item) => route.path === item.href
 

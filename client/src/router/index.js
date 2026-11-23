@@ -16,6 +16,7 @@ const router = createRouter({
                 { path: '', name: 'dashboard', component: DashboardView },
                 { path: 'notes', name: 'notes', component: () => import('@/views/NotesView.vue') },
                 { path: 'tasks', name: 'tasks', component: () => import('@/views/TasksView.vue') },
+                { path: 'settings', name: 'settings', component: () => import('@/views/SettingsView.vue') },
             ],
         },
         { path: '/:pathMatch(.*)*', redirect: '/' },

@@ -24,7 +24,7 @@ public class AuthController(
         [Required] string Email,
         [Required] string Password);
 
-    public record UserResponse(string Email, string DisplayName, bool IsAdmin);
+    public record UserResponse(string Email, string DisplayName, bool IsAdmin, List<string> DisabledTools);
 
     // POST /api/auth/register
     [HttpPost("register")]
@@ -127,7 +127,7 @@ public class AuthController(
     }
 
     private async Task<UserResponse> ToResponse(AppUser user) =>
-        new(user.Email!, user.DisplayName, await userManager.IsInRoleAsync(user, AppRoles.Admin));
+        new(user.Email!, user.DisplayName, await userManager.IsInRoleAsync(user, AppRoles.Admin), user.DisabledTools);
 
     private ObjectResult InvalidInvite() =>
         Problem("The invite key is invalid, expired or already used.", statusCode: StatusCodes.Status400BadRequest);

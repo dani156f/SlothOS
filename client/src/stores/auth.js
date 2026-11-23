@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
 export const useAuthStore = defineStore('auth', () => {
-    // { email, displayName, isAdmin } when signed in
+    // { email, displayName, isAdmin, disabledTools } when signed in
     const user = ref(null)
 
     async function fetchUser() {
