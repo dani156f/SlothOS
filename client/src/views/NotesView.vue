@@ -1,8 +1,7 @@
 <template>
     <PageHeading
-        eyebrow="Knowledge base"
-        title="Notes"
-        description="A lightweight place for ideas, code snippets, research, and everything you want to remember." />
+        eyebrow="Quick notes"
+        title="Notes" />
 
     <div class="mb-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div class="flex w-full max-w-sm items-center gap-2 rounded-xl border border-line bg-surface/70 px-3.5 py-2.5 text-muted">
@@ -13,7 +12,7 @@
                 class="w-full bg-transparent text-xs text-ink-soft outline-none placeholder:text-faint" />
         </div>
         <button
-            class="flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-xs font-bold text-on-ink shadow-sm hover:bg-ink-hover"
+            class="flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-white shadow-[0_8px_20px_rgba(228,103,46,.2)] hover:bg-primary-hover"
             @click="openModal()">
             <Plus :size="14" /> New note
         </button>
@@ -25,7 +24,7 @@
         <article
             v-for="note in visible"
             :key="note.id"
-            class="group mb-4 cursor-pointer break-inside-avoid rounded-2xl border p-5 transition hover:shadow-[0_12px_35px_rgba(23,34,28,.06)]"
+            class="group mb-4 cursor-pointer break-inside-avoid rounded-2xl border p-5 transition hover:shadow-[0_12px_35px_rgba(37,38,59,.06)]"
             :class="tones[note.tone] ?? tones.mint"
             @click="openModal(note)">
             <div class="mb-7 flex items-start justify-between gap-4">
@@ -63,7 +62,7 @@
         </div>
     </div>
 
-    <div v-if="open" class="fixed inset-0 z-50 grid place-items-center bg-[#121a15]/45 p-4 backdrop-blur-sm" @keydown.esc="open = false">
+    <div v-if="open" class="fixed inset-0 z-50 grid place-items-center bg-[#111214]/60 p-4 backdrop-blur-sm" @keydown.esc="open = false">
         <form class="w-full max-w-lg rounded-3xl bg-surface-2 p-6 shadow-2xl sm:p-7" @submit.prevent="save">
             <div class="mb-6 flex items-center justify-between">
                 <div>
@@ -97,7 +96,7 @@
                     <option value="sand">Sand</option>
                     <option value="sky">Sky</option>
                 </select>
-                <button :disabled="pending" class="rounded-xl bg-ink px-5 py-2.5 text-xs font-bold text-on-ink disabled:opacity-60">
+                <button :disabled="pending" class="rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-white hover:bg-primary-hover disabled:opacity-60">
                     {{ pending ? 'Saving...' : 'Save note' }}
                 </button>
             </div>

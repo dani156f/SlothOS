@@ -1,55 +1,102 @@
 <template>
-    <div class="grid min-h-screen bg-canvas lg:grid-cols-[1.05fr_.95fr]">
+    <main class="desktop-wallpaper relative grid min-h-dvh place-items-center overflow-hidden px-4 py-12">
 
-        <section class="relative hidden overflow-hidden bg-panel p-12 text-white lg:flex lg:flex-col">
-            <div class="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_center,rgba(255,255,255,.35)_1px,transparent_1px)] [background-size:24px_24px]"></div>
-            <div class="absolute -right-24 top-24 size-96 rounded-full bg-[#6a9c79]/20 blur-3xl"></div>
-
-            <div class="relative flex items-center gap-3">
-                <span class="grid size-10 place-items-center rounded-xl bg-white text-panel">
-                    <Command :size="18" :stroke-width="2.4" />
-                </span>
-                <span class="font-bold">Sloth OS</span>
+        <div class="absolute left-5 top-5 flex items-center gap-2.5 text-white">
+            <span class="grid size-8 place-items-center rounded-[10px] border border-white/15 bg-white/10 backdrop-blur-xl">
+                <Grid2X2 :size="14" />
+            </span>
+            <div>
+                <p class="text-[11px] font-bold tracking-[0.05em]">Sloth OS</p>
+                <p class="text-[8px] text-white/35">Personal Toolbox</p>
             </div>
+        </div>
 
-            <div class="relative my-auto max-w-xl">
-                <p class="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-[#9cb2a3]">Sloth OS</p>
-                <h1 class="text-5xl font-semibold leading-[1.08] tracking-[-0.045em] xl:text-6xl">
-                    Your personal <br> toolbox.
-                </h1>
+        <section class="relative z-10 w-full max-w-[900px] overflow-hidden rounded-[28px] border border-white/10 bg-surface-2 shadow-[0_24px_60px_rgba(0,0,0,.35)] lg:grid lg:grid-cols-[.88fr_1.12fr]">
+            <div class="relative hidden overflow-hidden bg-gradient-to-br from-[#E4672E] via-[#A94B24] to-[#25272B] p-9 text-white lg:flex lg:flex-col">
+                <div class="absolute -right-20 -top-20 size-64 rounded-full border-[44px] border-white/5"></div>
+                
 
-                <div class="mt-10 grid max-w-lg grid-cols-3 gap-3">
-                    <div v-for="item in features" :key="item" class="rounded-2xl border border-white/10 bg-white/5 p-4">
-                        <Check :size="14" class="mb-5 text-[#a8d4b5]" />
-                        <p class="text-xs font-semibold text-white/76">{{ item }}</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="flex items-center justify-center px-5 py-12 sm:px-10">
-            <div class="w-full max-w-[430px]">
-
-                <div class="mb-10 flex items-center gap-3 lg:hidden">
-                    <span class="grid size-9 place-items-center rounded-xl bg-ink text-on-ink">
-                        <Command :size="16" />
+                <div class="relative flex items-center gap-2">
+                    <span class="grid size-8 place-items-center rounded-[10px] bg-white/12">
+                        <LockKeyhole :size="14" />
                     </span>
-                    <span class="font-bold">Sloth OS</span>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/60">Locked workspace</span>
                 </div>
 
-                <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-muted">
-                    {{ isSignup ? 'Create your space' : 'Welcome back' }}
-                </p>
-                <h2 class="text-[34px] font-semibold tracking-[-0.045em] text-ink">
-                    {{ isSignup ? 'Create an accout to start your workplace.' : 'Continue where you left off.' }}
-                </h2>
-                <p class="mt-3 text-sm leading-6 text-muted">
-                    {{ isSignup
-                        ? 'You need an invite key to create an account.'
-                        : 'Sign in to access your private workspace.' }}
-                </p>
+                <div class="relative my-auto">
+                    <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#F2B57A]">Sloth OS</p>
+                    <h1 class="mt-4 text-4xl font-semibold leading-[1.1] tracking-[-0.05em]">
+                        Your personal <br> toolbox.
+                    </h1>
+                </div>
+            </div>
 
-                <form class="mt-9 space-y-4" novalidate @submit.prevent="submit">
+            <div class="p-6 sm:p-9 lg:p-11">
+                <div class="mb-8 flex items-start justify-between gap-4">
+                    <div>
+                        <template v-if="twoFactor">
+                            <p class="text-[9px] font-bold uppercase tracking-[0.18em] text-accent">Two-step verification</p>
+                            <h2 class="mt-2 text-2xl font-semibold tracking-[-0.04em] text-ink">Enter your code.</h2>
+                            <p class="mt-2 text-[12px] leading-5 text-muted">
+                                {{ useRecovery
+                                    ? 'Enter one of the recovery codes you saved when you set up two-step verification.'
+                                    : 'Open your authenticator app and enter the 6-digit code for Sloth OS.' }}
+                            </p>
+                        </template>
+                        <template v-else>
+                            <p class="text-[9px] font-bold uppercase tracking-[0.18em] text-accent">
+                                {{ isSignup ? 'Create your space' : 'Welcome back' }}
+                            </p>
+                            <h2 class="mt-2 text-2xl font-semibold tracking-[-0.04em] text-ink">
+                                {{ isSignup ? 'Create an accout to start your workplace.' : 'Continue where you left off.' }}
+                            </h2>
+                            <p class="mt-2 text-[12px] leading-5 text-muted">
+                                {{ isSignup
+                                    ? 'You need an invite key to create an account.'
+                                    : 'Sign in to access your private workspace.' }}
+                            </p>
+                        </template>
+                    </div>
+                    <span class="grid size-10 shrink-0 place-items-center rounded-[14px] bg-mint text-primary lg:hidden">
+                        <LockKeyhole :size="17" />
+                    </span>
+                </div>
+
+                <form v-if="twoFactor" class="space-y-4" novalidate @submit.prevent="submitCode">
+                    <label class="block">
+                        <span :class="labelClass">{{ useRecovery ? 'Recovery code' : 'Authentication code' }}</span>
+                        <input
+                            ref="codeInput"
+                            v-model="code"
+                            :inputmode="useRecovery ? 'text' : 'numeric'"
+                            autocomplete="one-time-code"
+                            spellcheck="false"
+                            :maxlength="useRecovery ? 32 : 7"
+                            :class="[inputClass, 'tracking-[0.2em]']"
+                            :placeholder="useRecovery ? 'xxxxx-xxxxx' : '123456'" />
+                    </label>
+
+                    <p v-if="message" class="rounded-xl bg-danger-soft px-4 py-3 text-[11px] font-medium text-danger">{{ message }}</p>
+
+                    <button
+                        type="submit"
+                        :disabled="pending || !code.trim()"
+                        class="group flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(228,103,46,.25)] transition hover:bg-primary-hover disabled:opacity-60">
+                        {{ pending ? 'One moment...' : 'Verify' }}
+                        <ArrowRight v-if="!pending" :size="15" class="transition group-hover:translate-x-0.5" />
+                    </button>
+
+                    <div class="flex items-center justify-between pt-2 text-[11px]">
+                        <button type="button" class="font-bold text-accent hover:underline" @click="toggleRecovery">
+                            {{ useRecovery ? 'Use authenticator app' : 'Use a recovery code' }}
+                        </button>
+                        <button type="button" class="font-semibold text-muted hover:text-ink" @click="cancelTwoFactor">
+                            Back to sign in
+                        </button>
+                    </div>
+                </form>
+
+                <form v-else class="space-y-4" novalidate @submit.prevent="submit">
 
                     <template v-if="isSignup">
                         <label class="block">
@@ -92,18 +139,18 @@
                         <span v-if="fieldErrors.password" :class="errorClass">{{ fieldErrors.password }}</span>
                     </label>
 
-                    <p v-if="message" class="rounded-xl bg-danger-soft px-4 py-3 text-xs font-medium text-danger">{{ message }}</p>
+                    <p v-if="message" class="rounded-xl bg-danger-soft px-4 py-3 text-[11px] font-medium text-danger">{{ message }}</p>
 
                     <button
                         type="submit"
                         :disabled="pending"
-                        class="group flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3.5 text-sm font-bold text-on-ink shadow-[0_10px_30px_rgba(23,34,28,.16)] transition hover:bg-ink-hover disabled:opacity-60">
+                        class="group flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(228,103,46,.25)] transition hover:bg-primary-hover disabled:opacity-60">
                         {{ pending ? 'One moment...' : isSignup ? 'Create account' : 'Sign in' }}
                         <ArrowRight v-if="!pending" :size="15" class="transition group-hover:translate-x-0.5" />
                     </button>
                 </form>
 
-                <p class="mt-7 text-center text-xs text-muted">
+                <p v-if="!twoFactor" class="mt-6 text-center text-[11px] text-muted">
                     {{ isSignup ? 'Already have an account?' : 'Got an invite key?' }}
                     <RouterLink :to="{ name: isSignup ? 'login' : 'register' }" class="font-bold text-accent hover:underline">
                         {{ isSignup ? 'Sign in' : 'Create your account' }}
@@ -111,22 +158,20 @@
                 </p>
             </div>
         </section>
-    </div>
+    </main>
 </template>
 
 <script setup>
-    import { computed, onMounted, reactive, ref, watch } from 'vue'
+    import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
     import { useRoute, useRouter } from 'vue-router'
-    import { ArrowRight, Check, Command, Eye, EyeOff } from 'lucide-vue-next'
+    import { ArrowRight, Check, Eye, EyeOff, Grid2X2, LockKeyhole } from 'lucide-vue-next'
 
     const route = useRoute()
     const router = useRouter()
 
-    const features = ['Private by default', 'Built to extend', 'One clear view']
-
-    const labelClass = 'mb-2 block text-[11px] font-bold text-ink-soft'
-    const inputClass = 'w-full rounded-xl border border-line bg-surface px-4 py-3.5 text-sm outline-none transition placeholder:text-faint focus:border-focus focus:ring-4 focus:ring-mint'
-    const errorClass = 'mt-1 block text-xs text-danger'
+    const labelClass = 'mb-2 block text-[10px] font-bold text-ink-soft'
+    const inputClass = 'w-full rounded-xl border border-line-strong/60 bg-subtle px-4 py-3 text-sm text-ink outline-none transition placeholder:text-faint focus:border-focus focus:bg-surface focus:ring-3 focus:ring-mint'
+    const errorClass = 'mt-1.5 block text-[10px] text-danger'
 
     const isSignup = computed(() => route.name === 'register')
 
@@ -135,6 +180,12 @@
     const message = ref('')
     const pending = ref(false)
     const showPassword = ref(false)
+
+    // Second login step, shown when the account has two-step verification on
+    const twoFactor = ref(false)
+    const useRecovery = ref(false)
+    const code = ref('')
+    const codeInput = ref(null)
 
     // Invite links can prefill the key: /register?invite=...
     if (typeof route.query.invite === 'string') {
@@ -170,11 +221,66 @@
             })
 
             if (response.ok) {
+                const result = await response.json()
+                if (result.requiresTwoFactor) {
+                    showCodeStep()
+                    return
+                }
                 router.push('/')
                 return
             }
 
             showErrors(await response.json().catch(() => ({})))
+        } catch {
+            message.value = 'Could not reach the server.'
+        } finally {
+            pending.value = false
+        }
+    }
+
+    async function showCodeStep() {
+        twoFactor.value = true
+        useRecovery.value = false
+        code.value = ''
+        await nextTick()
+        codeInput.value?.focus()
+    }
+
+    async function toggleRecovery() {
+        useRecovery.value = !useRecovery.value
+        code.value = ''
+        message.value = ''
+        await nextTick()
+        codeInput.value?.focus()
+    }
+
+    function cancelTwoFactor() {
+        twoFactor.value = false
+        form.password = ''
+        message.value = ''
+    }
+
+    async function submitCode() {
+        pending.value = true
+        message.value = ''
+
+        try {
+            const response = await fetch(`/api/auth/login/${useRecovery.value ? 'recovery' : '2fa'}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code: code.value }),
+            })
+
+            if (response.ok) {
+                router.push('/')
+                return
+            }
+
+            const problem = await response.json().catch(() => ({}))
+            message.value = problem.detail ?? 'Something went wrong.'
+            code.value = ''
+            await nextTick()
+            codeInput.value?.focus()
         } catch {
             message.value = 'Could not reach the server.'
         } finally {

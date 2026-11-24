@@ -1,11 +1,10 @@
 <template>
     <PageHeading
-        eyebrow="Action list"
-        title="Tasks"
-        description="Keep the next important thing visible, then enjoy checking it off." />
+        eyebrow="Task list"
+        title="Tasks" />
 
     <div class="grid gap-6 xl:grid-cols-[1fr_300px]">
-        <section class="rounded-3xl border border-line bg-surface/70 p-4 shadow-[0_8px_40px_rgba(23,34,28,.035)] sm:p-6">
+        <section class="rounded-3xl border border-line bg-surface/70 p-4 shadow-[0_8px_40px_rgba(37,38,59,.035)] sm:p-6">
             <form class="mb-6 flex flex-col gap-2 rounded-2xl border border-line bg-surface-2 p-2 sm:flex-row" @submit.prevent="create">
                 <div class="flex flex-1 items-center gap-3 px-2">
                     <Plus :size="15" class="text-muted" />
@@ -21,7 +20,7 @@
                     <option value="medium">Medium</option>
                     <option value="high">High priority</option>
                 </select>
-                <button :disabled="pending" class="rounded-xl bg-ink px-5 py-2.5 text-xs font-bold text-on-ink disabled:opacity-60">
+                <button :disabled="pending" class="rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-white hover:bg-primary-hover disabled:opacity-60">
                     Add task
                 </button>
             </form>
@@ -74,18 +73,18 @@
                             <Check :size="16" />
                         </span>
                         <p class="text-xs font-bold">Nothing here</p>
-                        <p class="mt-1 text-[11px] text-muted">Your list is wonderfully clear.</p>
+                        <p class="mt-1 text-[11px] text-muted">Your list is clear.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <aside class="space-y-4">
-            <div class="rounded-3xl bg-panel p-6 text-white">
-                <p class="text-[9px] font-bold uppercase tracking-[0.18em] text-[#93aa9b]">Progress</p>
+            <div class="rounded-3xl bg-gradient-to-br from-panel to-panel-deep p-6 text-white shadow-[0_18px_40px_rgba(36,76,131,.22)]">
+                <p class="text-[9px] font-bold uppercase tracking-[0.18em] text-[#C9B8A7]">Progress</p>
                 <p class="mt-3 text-4xl font-semibold tracking-[-0.05em]">{{ Math.round(progress) }}%</p>
                 <div class="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10">
-                    <div class="h-full rounded-full bg-[#9dc7a9] transition-[width]" :style="{ width: `${progress}%` }"></div>
+                    <div class="h-full rounded-full bg-[#E99A4A] transition-[width]" :style="{ width: `${progress}%` }"></div>
                 </div>
                 <p class="mt-3 text-[10px] text-white/45">{{ completedCount }} of {{ tasks.length }} tasks complete</p>
             </div>

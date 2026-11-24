@@ -1,10 +1,9 @@
 <template>
     <PageHeading
         eyebrow="System"
-        title="Settings"
-        description="Choose which tools show up in your sidebar." />
+        title="Settings" />
 
-    <section class="max-w-2xl rounded-3xl border border-line bg-surface/70 p-4 shadow-[0_8px_40px_rgba(23,34,28,.035)] sm:p-6">
+    <section class="max-w-2xl rounded-3xl border border-line bg-surface/70 p-4 shadow-[0_8px_40px_rgba(37,38,59,.035)] sm:p-6">
         <h2 class="mb-4 text-[10px] font-bold uppercase tracking-[0.18em] text-faint">Tools</h2>
 
         <div class="space-y-2">
@@ -34,10 +33,13 @@
             </div>
         </div>
     </section>
+
+    <TwoFactorSettings class="mt-4" />
 </template>
 
 <script setup>
     import PageHeading from '@/components/PageHeading.vue'
+    import TwoFactorSettings from '@/components/TwoFactorSettings.vue'
     import { tools, useToolsStore } from '@/stores/tools'
 
     const store = useToolsStore()

@@ -94,7 +94,13 @@ public class AuthController(
 
         if (result.IsLockedOut)
         {
-            return Problem("Too many failed attempts. Try again in 15 minutes.", statusCode: StatusCodes.Status423Locked);
+            return LockedOut();
+        }
+
+        // Password was right, the client now asks for the authenticator code
+        if (result.RequiresTwoFactor)
+        {
+            return Ok(new { RequiresTwoFactor = true });
         }
 
         if (!result.Succeeded)
@@ -103,6 +109,58 @@ public class AuthController(
         }
 
         AppUser user = (await userManager.FindByEmailAsync(request.Email.Trim()))!;
+        return Ok(await ToResponse(user));
+    }
+
+    public record CodeRequest([Required, MaxLength(32)] string Code);
+
+    // POST /api/auth/login/2fa - second step, with a code from the authenticator app
+    [HttpPost("login/2fa")]
+    [AllowAnonymous]
+    public async Task<IActionResult> LoginTwoFactor(CodeRequest request)
+    {
+        AppUser? user = await signInManager.GetTwoFactorAuthenticationUserAsync();
+        if (user is null)
+        {
+            return TwoFactorExpired();
+        }
+
+        string code = TwoFactorController.Clean(request.Code);
+        Microsoft.AspNetCore.Identity.SignInResult result =
+            await signInManager.TwoFactorAuthenticatorSignInAsync(code, isPersistent: true, rememberClient: false);
+
+        return await TwoFactorResult(result, user);
+    }
+
+    // POST /api/auth/login/recovery - second step, with a one-time recovery code
+    [HttpPost("login/recovery")]
+    [AllowAnonymous]
+    public async Task<IActionResult> LoginRecovery(CodeRequest request)
+    {
+        AppUser? user = await signInManager.GetTwoFactorAuthenticationUserAsync();
+        if (user is null)
+        {
+            return TwoFactorExpired();
+        }
+
+        Microsoft.AspNetCore.Identity.SignInResult result =
+            await signInManager.TwoFactorRecoveryCodeSignInAsync(request.Code.Replace(" ", "").Trim());
+
+        return await TwoFactorResult(result, user);
+    }
+
+    private async Task<IActionResult> TwoFactorResult(Microsoft.AspNetCore.Identity.SignInResult result, AppUser user)
+    {
+        if (result.IsLockedOut)
+        {
+            return LockedOut();
+        }
+
+        if (!result.Succeeded)
+        {
+            return Problem("That code is not valid.", statusCode: StatusCodes.Status401Unauthorized);
+        }
+
         return Ok(await ToResponse(user));
     }
 
@@ -128,6 +186,12 @@ public class AuthController(
 
     private async Task<UserResponse> ToResponse(AppUser user) =>
         new(user.Email!, user.DisplayName, await userManager.IsInRoleAsync(user, AppRoles.Admin), user.DisabledTools);
+
+    private ObjectResult LockedOut() =>
+        Problem("Too many failed attempts. Try again in 15 minutes.", statusCode: StatusCodes.Status423Locked);
+
+    private ObjectResult TwoFactorExpired() =>
+        Problem("Your sign-in expired. Enter your email and password again.", statusCode: StatusCodes.Status401Unauthorized);
 
     private ObjectResult InvalidInvite() =>
         Problem("The invite key is invalid, expired or already used.", statusCode: StatusCodes.Status400BadRequest);

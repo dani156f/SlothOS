@@ -1,5 +1,5 @@
 <template>
-    <div class="fixed inset-0 z-50 grid place-items-center bg-[#121a15]/45 p-4 backdrop-blur-sm" @keydown.esc="emit('cancel')">
+    <div class="fixed inset-0 z-50 grid place-items-center bg-[#111214]/60 p-4 backdrop-blur-sm" @keydown.esc="emit('cancel')">
         <div role="alertdialog" aria-labelledby="confirm-delete-title" class="w-full max-w-sm rounded-3xl bg-surface-2 p-6 shadow-2xl sm:p-7">
             <span class="mb-5 grid size-10 place-items-center rounded-2xl bg-danger-soft text-danger">
                 <Trash2 :size="16" />

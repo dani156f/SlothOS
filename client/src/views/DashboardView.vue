@@ -1,22 +1,22 @@
 <template>
-    <div class="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+    <div class="mb-7 flex flex-col justify-between gap-5 border-b border-line pb-6 md:flex-row md:items-end">
         <div>
-            <p class="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">{{ date }}</p>
-            <h1 class="text-[32px] font-semibold tracking-[-0.05em] text-ink md:text-[42px]">Good to see you, {{ firstName }}.</h1>
-            <p class="mt-2 text-[13px] text-muted">Here's what's happening in your space today.</p>
+            <p class="mb-2 text-[9px] font-bold uppercase tracking-[0.2em] text-accent">{{ date }}</p>
+            <h1 class="text-[30px] font-semibold tracking-[-0.05em] text-ink md:text-[38px]">Good to see you, {{ firstName }}.</h1>
+            <p class="mt-2 text-[12px] text-muted">Here's what's happening in your space today.</p>
         </div>
         <div class="flex items-center gap-2">
             <RouterLink :to="{ name: 'notes', query: { new: null } }" class="flex items-center gap-2 rounded-xl border border-line bg-surface/75 px-4 py-2.5 text-xs font-bold text-ink-soft hover:bg-surface">
                 <Plus :size="14" /> Quick note
             </RouterLink>
-            <RouterLink :to="{ name: 'tasks', query: { new: null } }" class="flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-xs font-bold text-on-ink shadow-sm hover:bg-ink-hover">
+            <RouterLink :to="{ name: 'tasks', query: { new: null } }" class="flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-white shadow-[0_8px_20px_rgba(228,103,46,.2)] hover:bg-primary-hover">
                 Plan my day <ArrowRight :size="14" />
             </RouterLink>
         </div>
     </div>
 
     <section class="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <div v-for="stat in stats" :key="stat.label" class="rounded-2xl border border-line bg-surface/65 p-4.5 shadow-[0_8px_30px_rgba(23,34,28,.025)]">
+        <div v-for="stat in stats" :key="stat.label" class="rounded-2xl border border-line bg-surface/65 p-4.5 shadow-[0_8px_30px_rgba(37,38,59,.025)]">
             <div class="flex items-start justify-between">
                 <div>
                     <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">{{ stat.label }}</p>
@@ -31,7 +31,7 @@
     </section>
 
     <div class="grid gap-6 xl:grid-cols-[1.4fr_.9fr]">
-        <section class="rounded-3xl border border-line bg-surface/70 p-5 shadow-[0_8px_40px_rgba(23,34,28,.03)] md:p-6">
+        <section class="rounded-3xl border border-line bg-surface/70 p-5 shadow-[0_8px_40px_rgba(37,38,59,.03)] md:p-6">
             <div class="mb-5 flex items-center justify-between">
                 <div>
                     <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">Next up</p>
@@ -66,17 +66,17 @@
             </div>
         </section>
 
-        <section class="rounded-3xl bg-panel p-6 text-white">
+        <section class="rounded-3xl bg-gradient-to-br from-panel to-panel-deep p-6 text-white shadow-[0_18px_40px_rgba(36,76,131,.22)]">
             <div class="flex items-start justify-between">
-                <span class="grid size-10 place-items-center rounded-2xl bg-white/8 text-[#a9c5b1]">
+                <span class="grid size-10 place-items-center rounded-2xl bg-white/8 text-[#E7B17D]">
                     <Clock3 :size="17" />
                 </span>
-                <span class="rounded-full bg-[#284032] px-2.5 py-1 text-[8px] font-bold uppercase tracking-wider text-[#a6c9b0]">Live</span>
+                <span class="rounded-full bg-white/10 px-2.5 py-1 text-[8px] font-bold uppercase tracking-wider text-[#E7B17D]">Live</span>
             </div>
             <p class="mt-8 text-[10px] font-bold uppercase tracking-[0.18em] text-white/42">Placeholder</p>
             <h2 class="mt-2 text-2xl font-semibold leading-tight tracking-[-0.04em]">Placeholder</h2>
             <div class="mt-8 h-1.5 overflow-hidden rounded-full bg-white/10">
-                <div class="h-full w-[68%] rounded-full bg-[#9ec6a9]"></div>
+                <div class="h-full w-[68%] rounded-full bg-[#E99A4A]"></div>
             </div>
             <div class="mt-3 flex justify-between text-[9px] font-semibold text-white/38">
                 <span>Placeholder</span>
@@ -98,7 +98,7 @@
                 v-for="tool in tools"
                 :key="tool.title"
                 :to="tool.href"
-                class="group rounded-2xl border border-line bg-surface/60 p-5 transition hover:-translate-y-0.5 hover:bg-surface hover:shadow-[0_12px_35px_rgba(23,34,28,.06)]">
+                class="group rounded-2xl border border-line bg-surface/60 p-5 transition hover:-translate-y-0.5 hover:bg-surface hover:shadow-[0_12px_35px_rgba(37,38,59,.06)]">
                 <span class="grid size-10 place-items-center rounded-2xl" :class="tool.color">
                     <component :is="tool.icon" :size="16" />
                 </span>
@@ -140,13 +140,12 @@
     })
 
     const stats = computed(() => [
-        { label: 'Open tasks', value: openTasks.value.length, detail: 'Ready for focus', icon: CheckSquare2, tint: 'bg-mint text-mint-ink' },
-        { label: 'Notes saved', value: notesCount.value, detail: 'Ideas in one place', icon: FileText, tint: 'bg-lilac text-lilac-ink' },
-        { label: 'Completed', value: completedCount.value, detail: 'All-time momentum', icon: Check, tint: 'bg-sand text-sand-ink' },
+        { label: 'Open tasks', value: openTasks.value.length, icon: CheckSquare2, tint: 'bg-mint text-mint-ink' },
+        { label: 'Notes saved', value: notesCount.value, icon: FileText, tint: 'bg-lilac text-lilac-ink' },
+        { label: 'Completed tasks', value: completedCount.value, icon: Check, tint: 'bg-sand text-sand-ink' },
         {
             label: 'Placeholder',
             value: openTasks.value.length ? `${Math.max(10, 100 - openTasks.value.length * 8)}%` : '100%',
-            detail: 'Looking beautifully clear',
             icon: TrendingUp,
             tint: 'bg-sky text-sky-ink',
         },
@@ -160,7 +159,5 @@
 
     const tools = [
         { href: '/notes', title: 'Notes', text: 'Capture snippets, ideas, and reference material.', icon: FileText, color: 'bg-mint text-mint-ink' },
-        { href: '/vault', title: 'Private vault', text: 'Plan secure storage without exposing raw secrets.', icon: LockKeyhole, color: 'bg-lilac text-lilac-ink' },
-        { href: '/', title: 'Dev toolbox', text: 'A future home for snippets, converters, and APIs.', icon: Code2, color: 'bg-sky text-sky-ink' },
     ]
 </script>

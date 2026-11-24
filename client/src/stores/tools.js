@@ -4,9 +4,9 @@ import { CheckSquare2, FileText, LockKeyhole } from 'lucide-vue-next'
 import { useAuthStore } from '@/stores/auth'
 
 export const tools = [
-    { id: 'notes', href: '/notes', label: 'Notes', description: 'Capture snippets, ideas, and reference material.', icon: FileText },
-    { id: 'tasks', href: '/tasks', label: 'Tasks', description: 'Keep track of what needs to get done.', icon: CheckSquare2 },
-    { id: 'vault', href: '/vault', label: 'Vault', description: 'Secure storage for private information.', icon: LockKeyhole },
+    { id: 'notes', href: '/notes', label: 'Notes', icon: FileText },
+    { id: 'tasks', href: '/tasks', label: 'Tasks', icon: CheckSquare2 },
+    { id: 'vault', href: '/vault', label: 'Vault', icon: LockKeyhole },
 ]
 
 // Disabled tools are saved on the signed-in user's account
