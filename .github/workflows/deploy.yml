@@ -49,8 +49,14 @@ jobs:
           DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
         run: |
           install -m 700 -d ~/.ssh
-          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy_key
+          # Remove Windows line endings, which can sneak in when the key is pasted
+          printf '%s\n' "$DEPLOY_KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
+          if ! ssh-keygen -y -f ~/.ssh/deploy_key > ~/.ssh/deploy_key.pub; then
+            echo "::error::The DEPLOY_KEY secret is missing or is not a valid private key"
+            exit 1
+          fi
+          echo "Deploy key fingerprint: $(ssh-keygen -l -f ~/.ssh/deploy_key.pub)"
           # The server's public host key, so we only ever connect to the real server
           echo "78.46.177.26 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKqMQzHqx+cgGEHwbLzqB5BQHMAoUv9t5Q6Xoh0Z+/ut" > ~/.ssh/known_hosts
-          tar -czf - -C out . | ssh -T -i ~/.ssh/deploy_key -o IdentitiesOnly=yes root@78.46.177.26
+          tar -czf - -C out . | ssh -T -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes root@78.46.177.26
